@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="拖动一只闭合线圈穿越匀强磁场，比较磁通量与感应电动势的变化。中英双语互动演示，支持预测、速度对照和离线使用。">
+<meta property="og:title" content="线圈穿越磁场 · Physics Visual Models">
+<meta property="og:description" content="拖动线圈，观察磁通量和感应电动势怎样变化。支持中英双语、课堂投屏和离线使用。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%233659da' stroke-width='3.2'%3E%3Cellipse cx='20' cy='20' rx='19' ry='8.5' transform='rotate(-39 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='19' ry='8.5' transform='rotate(39 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.5' fill='%23ee792e'/%3E%3C/svg%3E">
+<title>线圈穿越磁场 · Physics Visual Models</title>
+<style>
+:root{--ink:#142442;--muted:#566780;--blue:#3457d5;--orange:#c24d1e;--rule:#dce3ed;--paper:#f4f7fb;--green:#067865;color-scheme:light;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,select{border:0;background:none;padding:0}
+button,a,.row,.brand,.label,.group,.top,nav,.key,.readout,footer{display:flex;align-items:center;gap:9px}
+button,a{justify-content:center;transition:background .15s,color .15s}
+:focus-visible{outline:3px solid #879fff;outline-offset:3px}
+[hidden]{display:none!important}
+.ico{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.wrap{width:min(1180px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+nav{height:70px;gap:29px;font-size:14px;font-weight:550}
+.brand{font:700 20px Arial,sans-serif;letter-spacing:-.6px;margin-right:auto}
+.mark{width:37px;height:37px}
+nav a:not(.brand),nav button{color:#435571;height:100%}
+nav a:hover,nav button:hover,footer a:hover{color:var(--blue)}
+#lang{gap:6px}
+nav .git{border-left:1px solid var(--rule);height:24px!important;padding-left:24px;color:var(--ink)!important}
+.top{justify-content:space-between;gap:14px}
+.intro{padding:30px 0 22px;align-items:flex-end}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);font:650 12px/1.5 Arial,sans-serif;letter-spacing:1.65px;margin-bottom:6px}
+.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+h1{font-size:clamp(32px,3vw,44px);letter-spacing:.015em;line-height:1.27}
+:lang(en) h1{letter-spacing:-.035em}
+.intro p{margin-top:8px;color:var(--muted);font-size:17px}
+.group{gap:10px;flex-shrink:0}
+.btn{font-size:14px;font-weight:550;background:white;min-height:40px;padding:8px 15px;border:1px solid #d3dbe9;border-radius:10px;line-height:1.4;white-space:nowrap;gap:7px}
+.btn:hover{background:#f2f5ff;border-color:#a5b8ef}
+.btn.primary{color:white;background:var(--blue);border-color:var(--blue)}
+.btn.primary:hover{background:#2446bd}
+.btn[aria-pressed=true]{background:#eaf0ff;border-color:#b4c5fc;color:var(--blue)}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#fff;border:1px solid #d9e1ee;box-shadow:0 7px 22px #223f7510,0 1px 3px #183f7110;border-radius:20px;overflow:hidden}
+.pane{min-width:0;padding:21px clamp(18px,2vw,28px);display:flex;flex-direction:column}
+.right{border-left:1px solid var(--rule)}
+h2{font-size:19px;letter-spacing:.01em;line-height:1.35}
+h2 .ico{color:var(--blue);height:22px;width:22px}
+.segments{display:flex;background:#f0f3f9;padding:3px;border-radius:10px;gap:2px}
+.segments button{height:32px;min-width:61px;padding:0 12px;border-radius:7px;font-weight:550;font-size:14px;color:var(--muted)}
+.segments button:hover{color:var(--blue)}
+.segments button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 5px #20366122}
+.canvas{margin:17px 0 0;border:1px solid #e0e7f2;border-radius:13px;background:radial-gradient(#dce4ed .85px,transparent .95px) 0 0/16px 16px,#f9fbfe;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:240px;touch-action:pan-y;user-select:none}
+.canvas .key{font-size:14px;padding:9px 14px 2px;justify-content:center;color:#344e81;flex-wrap:wrap;gap:6px}
+.key b{font:700 19px Arial;color:#4369c5}
+.scene{display:block;width:100%;max-height:265px;min-height:0;flex:1 0 auto;cursor:ew-resize;touch-action:pan-y}
+.canvas .bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding:1px 15px 12px;font-size:14px;color:#415677}
+.swatch{display:inline-block;width:13px;height:13px;background:#ffd688;border-radius:3px;border:1px solid #efb552;margin-right:6px;vertical-align:-1px}
+#sense{font-weight:600;color:var(--green)}
+#time{width:100%;cursor:pointer;appearance:none;height:28px;background:transparent;margin:0}
+#time::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--t),#dee5f1 var(--t))}
+#time::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:white;border:4px solid var(--blue);border-radius:100%;margin-top:-6px;box-shadow:0 1px 5px #153a7333}
+#time::-moz-range-track{background:#dee5f1;height:5px}
+#time::-moz-range-progress{background:var(--blue);height:5px}
+#time::-moz-range-thumb{background:#fff;border:4px solid var(--blue)}
+.timeline{margin:13px 0 10px;gap:16px}
+.clock{flex:none;white-space:nowrap;font-size:14px;color:var(--muted)}
+#now{font-size:18px;font-weight:650;color:var(--ink);display:inline-block;min-width:4.2ch;text-align:right}
+.transport{gap:8px;flex-wrap:wrap}
+.transport .btn{height:41px;padding:8px 11px}
+#play{min-width:96px}
+#play .ico{fill:currentColor;stroke:none}
+select{font-size:14px;color:var(--muted);min-height:38px}
+.toggle{font-size:14px;font-weight:520;gap:7px;min-height:36px;margin-left:auto}
+.switch{width:32px;height:19px;background:#b4c0d3;border-radius:99px;padding:3px}
+.switch:before{display:block;content:"";height:13px;width:13px;background:#fff;border-radius:50%}
+[aria-pressed=true] .switch{background:var(--green)}
+[aria-pressed=true] .switch:before{margin-left:auto}
+.link{color:var(--blue);font-weight:550;font-size:14px;min-height:38px;gap:6px}
+.link:hover{text-decoration:underline}
+#graphs{flex:1;display:grid;grid-template-rows:1fr 1fr}
+.plot{padding:10px 0 2px;display:flex;flex-direction:column;justify-content:center}
+.plot+.plot{border-top:1px solid #e5eaf2}
+.readout{justify-content:space-between;gap:6px;line-height:1.2}
+.readout h3{display:flex;gap:7px;align-items:center;font-size:15px;font-weight:600}
+.readout h3:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--curve)}
+.value{color:var(--curve);white-space:nowrap;font-size:14px;font-weight:550}
+.value output{font:650 26px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;overflow:visible;margin-top:3px}
+.chart text{font:13px Arial,sans-serif;fill:#5d6d87}
+.chart .curve{fill:none;stroke:var(--curve);stroke-width:2.8;stroke-linejoin:round}
+.chart .grid{stroke:#d8e1ef;stroke-dasharray:3 4}
+.chart .axis{stroke:#aab9d0}
+.chart .pin{fill:var(--curve);stroke:white;stroke-width:2.3}
+.chart .cursor{stroke:#657895;stroke-width:1.3;stroke-dasharray:4 3}
+#compare{align-self:stretch;min-height:39px;background:#f0f4ff;color:#2b4fc4;border:1px solid #d5dffe}
+#compare:hover{background:#e0e9ff}
+#compare[aria-pressed=true]{background:#e0e9ff}
+#compareBox{margin:12px 0 0;border:1px solid var(--rule);background:#f9fbff;border-radius:12px;padding:8px 14px;font-size:14px}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:4px 0}
+th:first-child,td:first-child{text-align:left}
+thead{color:var(--muted)}
+tbody{border-top:1px solid var(--rule)}
+#predict{margin:20px 0;flex:1;background:#f6f8ff;padding:25px;border-radius:15px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:15px}
+#predict p{color:var(--muted)}
+.guide{margin:35px auto 42px;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,76px)}
+.guide h2{margin-bottom:14px;font-size:21px}
+details{border-top:1px solid #d6dfed}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 0;font-weight:550}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:19px;color:var(--muted);margin-left:auto}
+details[open] summary:after{content:"−"}
+summary span:first-child{font:600 13px Arial;letter-spacing:.08em;color:var(--blue)}
+.guide p{line-height:1.8;color:var(--muted);font-size:15px}
+details p{padding:0 0 16px 32px}
+#about{border-left:1px solid #d6dfed;padding-left:clamp(24px,3vw,44px)}
+#about .row{margin:15px 0;flex-wrap:wrap;gap:16px}
+#about details p{padding-left:0}
+footer{border-top:1px solid var(--rule);padding:18px 0 28px;font-size:13px;color:var(--muted);justify-content:space-between}
+body.focus header,body.focus .guide,body.focus footer,body.focus .intro p,body.focus .eyebrow,body.focus #download{display:none}
+body.focus .wrap{width:min(96%,1500px)}
+body.focus .intro{padding:12px 0}
+body.focus h1{font-size:26px}
+body.focus .scene{max-height:45vh}
+@media(max-width:1050px){
+nav{gap:18px}.wrap{width:95%}.pane{padding:17px}.lab{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.transport .btn{padding:7px 10px}#play{min-width:78px}.segments button{min-width:50px;padding:0 9px}
+.intro{padding:22px 0 18px}.intro p{font-size:16px}.intro .btn{padding:8px 11px}.group{gap:6px}
+}
+@media(min-width:881px) and (max-height:800px){
+nav{height:57px}.intro{padding:17px 0}.intro p{margin-top:4px;font-size:16px}
+h1{font-size:33px}.eyebrow{font-size:11px;margin-bottom:3px}
+.pane{padding:15px 21px}.canvas{margin-top:11px}.plot{padding:7px 0 2px}.chart{max-height:135px}
+.timeline{margin:9px 0}.guide{margin-top:25px}
+}
+@media(max-width:880px){
+.wrap{width:min(94%,680px)}nav{height:58px;gap:16px}.navjump{display:none}
+.brand{font-size:18px;gap:6px}.mark{width:32px;height:32px}nav .git{padding-left:15px}
+.intro{align-items:center;flex-wrap:wrap;gap:14px}.intro h1{font-size:30px}.lab{display:block;border-radius:16px}
+.right{border-left:0;border-top:1px solid var(--rule)}
+.canvas{min-height:0}.scene{flex:auto;max-height:none}.guide{grid-template-columns:1fr;gap:26px}
+#about{padding-left:0;border:0}.chart{max-height:170px}.guide{margin:26px auto}.pane{padding:15px}
+}
+@media(max-width:550px){
+nav{height:53px;gap:12px}.brand{font-size:16px}.mark{width:28px;height:28px}nav .git{padding-left:11px}
+.navword,#lang .ico{display:none}.intro{padding:17px 2px 14px;position:relative;gap:10px}
+.eyebrow{font-size:10px;letter-spacing:1.2px}.intro h1{font-size:27px}.intro p{font-size:15px;line-height:1.5}
+.intro .btn{min-height:35px;font-size:13px;padding:6px 11px}.pane{padding:13px}
+h2{font-size:16px}h2 .ico{width:18px;height:18px}.segments button{font-size:13px;min-width:46px;height:30px;padding:0 8px}
+.canvas{margin-top:10px}.canvas .key,.canvas .bottom{font-size:12px}.canvas .bottom{padding:0 9px 9px}
+.scene{min-height:112px}.timeline{margin:6px 0 8px;gap:10px}.clock,#now{font-size:14px}
+.transport{gap:6px}.transport .btn{padding:6px 8px;height:37px;min-height:37px;font-size:13px}
+#play{min-width:65px}.toggle,select{font-size:13px}.toggle{gap:4px}
+.readout h3{font-size:14px}.value output{font-size:23px}.plot{padding:8px 0}.chart text{font-size:15px}
+.guide p,summary{font-size:14px}.guide h2{font-size:19px}
+#compareBox{padding:5px 8px;font-size:12px}.right .top,.left .top{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:380px){.pane{padding:10px}.segments button{min-width:38px}.transport{gap:4px}.toggle{font-size:12px}.switch{width:27px;height:17px}.switch:before{width:11px;height:11px}.transport .btn{padding:5px 7px}.canvas .key{font-size:12px}}
+.right{position:relative}
+#predict{position:absolute;inset:62px 14px 14px;margin:0;overflow:auto}
+.sample{display:inline-block;width:21px;border-top:2px solid #38567a;vertical-align:middle;margin-right:6px}
+.sample.fast{border-top-style:dashed}
+#mobileValues{display:none}
+@media(min-width:881px){
+.dual .chart{max-height:125px}
+.dual #compareBox{padding:4px 12px;margin:8px 0 0}
+.dual td,.dual th{padding:2px 0}
+}
+@media(max-width:880px){
+#mobileValues{display:flex;justify-content:space-evenly;align-items:center;gap:8px;font-size:14px;font-weight:550;color:var(--blue);margin-top:9px}
+#mobileValues span+span{color:var(--orange)}
+#mobileValues b{font-size:17px}
+#mobileValues span{width:48%;text-align:center}
+#predict{inset:55px 12px 12px;padding:16px;gap:10px}
+#predict p{font-size:15px}
+}
+@media(max-width:380px){.sample{width:14px;margin-right:3px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="i-plot" viewBox="0 0 24 24"><path d="M3 4v16h18M5 13h4l3-7 4 10 2-5h3"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10M7 4.5l10 5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zM19 5v14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs>
+</svg>
+<header><nav class="wrap">
+<a href="#demo" class="brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="3.2"><ellipse cx="20" cy="20" rx="19" ry="8.5" transform="rotate(-39 20 20)" stroke="#3659da"/><ellipse cx="20" cy="20" rx="19" ry="8.5" transform="rotate(39 20 20)" stroke="#3659da"/></g><circle cx="20" cy="20" r="3.5" fill="#ee792e"/></svg>Physics Visual Models</a>
+<a class="navjump" href="#questions" data-en="Discussion">课堂提问</a>
+<a class="navjump" href="#about" data-en="About the Skill">关于 Skill</a>
+<button id="lang"><svg class="ico"><use href="#i-globe"/></svg><span data-en="中文">English</span></button>
+<a class="git" href="https://github.com/zoeyzhu2026/physics-visual-models" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;stroke:none"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.42c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.7.08-.7 1.15.08 1.75 1.19 1.75 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.12-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.75.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.07.78 2.15v3.14c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg><span class="navword">GitHub</span><svg class="ico navword"><use href="#i-arrow"/></svg></a>
+</nav></header>
+<main class="wrap" id="demo">
+<div class="intro top">
+<div><div class="eyebrow" data-en="ELECTROMAGNETIC INDUCTION">电磁感应 · ELECTROMAGNETIC INDUCTION</div>
+<h1 data-en="A loop crossing a magnetic field">线圈穿越磁场</h1>
+<p data-en="Drag the loop. When is the induced emf zero even though the loop is moving?">拖动线圈试试。运动的线圈一定有感应电动势吗？</p></div>
+<div class="group">
+<a id="download" class="btn" href="./index.html" download="physics-visual-models.html"><svg class="ico"><use href="#i-download"/></svg><span data-en="Download offline">下载离线版</span></a>
+<button id="focus" class="btn"><svg class="ico"><use href="#i-expand"/></svg><span data-en="Present">课堂投屏</span></button>
+</div></div>
+<div class="lab">
+<section class="pane left">
+<div class="top"><h2 class="label"><svg class="ico"><use href="#i-box"/></svg><span data-en="Setup">实验装置</span></h2>
+<div class="segments"><button data-time="1.25" data-en="Enter">进场</button><button data-time="3" data-en="Inside">场内</button><button data-time="4.5" data-en="Exit">出场</button></div></div>
+<div class="canvas">
+<div class="key"><b>×</b><span data-en="Uniform field into the page">匀强磁场垂直纸面向里</span> · B = 0.50 T</div>
+<svg viewBox="0 0 690 274" class="scene" role="img" aria-labelledby="sceneTitle">
+<title id="sceneTitle" data-en="Drag the loop or use the time slider. Gold shows overlap.">拖动线圈或时间滑杆。金色区域表示重叠面积。</title>
+<defs>
+<pattern id="field" width="43" height="43" x="206" y="10.5" patternUnits="userSpaceOnUse"><path d="M16 16l11 11m0-11L16 27" fill="none" stroke="#688cdb" stroke-width="2.6" stroke-linecap="round"/></pattern>
+<linearGradient id="wire" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#516888"/><stop offset=".2" stop-color="#142848"/><stop offset=".87" stop-color="#203958"/><stop offset="1" stop-color="#122640"/></linearGradient>
+<marker id="arrow" markerWidth="9" markerHeight="9" orient="auto" refX="7" refY="4.5" viewBox="0 0 9 9"><path d="M0 1 8 4.5 0 8 2 4.5Z" fill="#172c52"/></marker>
+</defs>
+<rect x="206" y="43" width="301" height="193" fill="#e0ecff" stroke="#769be7" stroke-width="2" stroke-dasharray="7 5"/>
+<rect id="areaFill" y="96.5" height="86" fill="#ffcf72" opacity=".83"/>
+<rect x="206" y="43" width="301" height="193" fill="url(#field)"/>
+<g id="moving">
+<rect y="96.5" width="129" height="86" rx="5" fill="none" stroke="white" stroke-width="12" opacity=".84"/>
+<rect y="96.5" width="129" height="86" rx="5" fill="none" stroke="url(#wire)" stroke-width="8"/>
+<rect y="96.5" width="129" height="86" rx="5" fill="none" stroke="#8da3bf" stroke-width="1.3" opacity=".6"/>
+<g stroke-linecap="round" stroke="#fff" stroke-width="7" paint-order="stroke" fill="#15294e">
+<path d="M30 59h69" /><path d="M30 59h69" marker-end="url(#arrow)" stroke="#172c52" stroke-width="3"/>
+<text x="64.5" y="31" font-size="23" font-weight="650" text-anchor="middle">0.20 m/s</text></g>
+<g id="arrows" fill="#008269" stroke="white" stroke-width="2" stroke-linejoin="round">
+<path d="M42 92h27v-7l18 11.5L69 108v-7H42Z"/><path d="M87 178H60v-7l-18 11.5L60 194v-7h27Z"/></g>
+</g>
+</svg>
+<div class="bottom"><span><i class="swatch"></i><span data-en="Overlap">重叠面积</span> <strong id="area"></strong> cm²</span><span id="sense"></span></div>
+</div>
+<div id="mobileValues"><span>Φ <b id="mobileFlux"></b> mWb</span><span>ε <b id="mobileEmf"></b> mV</span></div>
+<div class="row timeline"><input id="time" aria-label="时间 / Time" type="range" min="0" max="6" step="0.01" value="3"><span class="clock"><output for="time" id="now">3.00</output> / 6.00 s</span></div>
+<div class="transport row">
+<button id="play" class="btn primary"><svg class="ico"><use href="#i-play"/></svg><span>播放</span></button>
+<button id="step" class="btn" aria-label="前进 0.25 秒 / Step 0.25 s" title="+0.25 s"><svg class="ico"><use href="#i-next"/></svg></button>
+<button id="reset" class="btn" aria-label="重置 / Reset" title="重置 / Reset"><svg class="ico"><use href="#i-reset"/></svg></button>
+<select id="rate" aria-label="播放速度 / Playback speed" title="播放速度 / Playback speed"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<button class="toggle" id="current" aria-pressed="false"><span class="switch"></span><span data-en="Current">电流方向</span></button>
+</div>
+</section>
+<section class="pane right">
+<div class="top"><h2 class="label"><svg class="ico"><use href="#i-plot"/></svg><span data-en="Linked graphs">同步图像</span></h2>
+<button class="link" id="toggle" aria-controls="graphs" aria-expanded="true"><svg class="ico"><use href="#i-eye"/></svg><span>隐藏图像</span></button></div>
+<div id="graphs">
+<div class="plot" style="--curve:var(--blue)"><div class="readout"><h3 data-en="Magnetic flux Φ">磁通量 Φ</h3><span class="value"><output id="flux"></output> mWb</span></div>
+<svg class="chart" id="fluxPlot" viewBox="0 0 432 134" role="img" aria-label="磁通量随时间变化 / Magnetic flux vs time"></svg></div>
+<div class="plot" style="--curve:var(--orange)"><div class="readout"><h3 data-en="Induced emf ε">感应电动势 ε</h3><span class="value"><output id="emf"></output> mV</span></div>
+<svg class="chart" id="emfPlot" viewBox="0 0 432 134" role="img" aria-label="感应电动势随时间变化 / Induced emf vs time"></svg></div>
+</div>
+<div id="predict" hidden>
+<h2 data-en="Sketch your prediction">先画出你的预测</h2>
+<p data-en="Take flux into the page and clockwise emf as positive. Sketch Φ and ε against time as the loop enters, crosses and leaves the field.">取垂直纸面向里的磁通量为正，顺时针电动势为正。线圈从进场到出场，Φ 和 ε 随时间怎样变化？</p>
+<button class="btn primary" id="reveal" data-en="Check the graphs">揭示图像，核对预测</button>
+</div>
+<button id="compare" class="btn" aria-pressed="false"><svg class="ico"><use href="#i-compare"/></svg><span>比较两种速度</span></button>
+<div id="compareBox" hidden><table>
+<thead><tr><th data-en="At this position">同一位置</th><th><i class="sample"></i>0.20 m/s</th><th><i class="sample fast"></i>0.40 m/s</th></tr></thead>
+<tbody><tr><td data-en="Time (s)">时间 (s)</td><td id="t1"></td><td id="t2"></td></tr>
+<tr><td>Φ (mWb)</td><td id="f1"></td><td id="f2"></td></tr>
+<tr><td>ε (mV)</td><td id="e1"></td><td id="e2"></td></tr></tbody>
+</table></div>
+</section>
+</div>
+<div class="guide">
+<section id="questions">
+<h2 class="label"><span data-en="Questions for the class">课堂提问</span></h2>
+<details><summary><span>01</span><span data-en="Why can the emf be zero when the flux is not?">磁通量不为零，为什么感应电动势可以为零？</span></summary>
+<p data-en="Pause at 3.00 s. The whole loop is inside the field. Its area and orientation are fixed, so the flux stays at 30.0 mWb. The slope of the flux graph is zero. The emfs along the two vertical sides cancel.">停在 3.00 s。整个线圈都在匀强磁场内，面积和朝向不变，磁通量保持在 30.0 mWb。磁通量图线的斜率为零，两条竖直边产生的电动势相互抵消。</p></details>
+<details><summary><span>02</span><span data-en="Why does the current reverse on the way out?">进场和出场时，电流方向为什么相反？</span></summary>
+<p data-en="Switch on Current. At 1.25 s, the inward flux is increasing, so an anticlockwise current produces a field out of the page. At 4.50 s, the inward flux is decreasing, so the current is clockwise. Each induced field opposes the change in flux.">打开“电流方向”。在 1.25 s，向里的磁通量增大，逆时针电流产生向外的磁场。在 4.50 s，向里的磁通量减小，电流变为顺时针。两次感应电流产生的磁场都阻碍原磁通量的变化。</p></details>
+<details><summary><span>03</span><span data-en="At the same position, what changes if speed doubles?">在同一位置把速度加倍，哪些量发生变化？</span></summary>
+<p data-en="Choose Compare speeds. Both runs overlap the field by 400 cm², so both have a flux of 20.0 mWb. The faster loop sweeps out twice as much area per second, so the emf rises from +20 mV to +40 mV.">选择“比较两种速度”。两次重叠面积都是 400 cm²，磁通量都是 20.0 mWb。较快的线圈每秒扫过的面积加倍，出场时感应电动势从 +20 mV 增至 +40 mV。</p></details>
+</section>
+<section id="about">
+<h2 data-en="About the Skill">关于这个 Skill</h2>
+<p data-en="Physics Visual Models is an open-source Codex skill by Zoey Zhu. It helps teachers turn a physics question into a diagram or an interactive model. Here, a single loop position drives the shaded area, the two graphs and the current arrows.">Physics Visual Models 是 Zoey Zhu 为高中物理教师编写的开源 Codex Skill，用于制作物理图示与互动演示。在这个例子中，重叠面积、两幅图像和电流箭头都随同一个线圈的位置变化。</p>
+<div class="row"><a class="link" href="https://github.com/zoeyzhu2026/physics-visual-models/releases/latest" target="_blank" rel="noopener"><svg class="ico"><use href="#i-download"/></svg><span data-en="Get the Skill">获取 Skill</span></a>
+<a class="link" href="https://github.com/zoeyzhu2026/physics-visual-models#readme" target="_blank" rel="noopener"><span data-en="Installation guide">安装与使用</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
+<details><summary><span>Φ</span><span data-en="Model and sign convention">模型条件与正方向</span></summary>
+<p data-en="A single closed 0.30 m × 0.20 m loop moves at constant speed through a 0.70 m wide field. Ignore self-inductance. Positive flux is into the page and positive emf is clockwise. Φ = BA, ε = −dΦ/dt. A is the overlap area. At each sharp boundary the display uses the value just after crossing. Playback speed changes only the viewing time.">单匝闭合线圈宽 0.30 m、高 0.20 m，匀速通过宽 0.70 m 的磁场，忽略自感。取垂直纸面向里为磁通量正方向，顺时针为电动势正方向。Φ = BA，ε = −dΦ/dt，A 为重叠面积。磁场边界理想化为锐边，换段时显示刚过边界的值。播放倍速只改变观看快慢。</p></details>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>© 2026 Zoey Zhu</span><a href="https://github.com/zoeyzhu2026/physics-visual-models/blob/main/LICENSE" target="_blank" rel="noopener">MIT License <svg class="ico"><use href="#i-arrow"/></svg></a></footer>
+<script>
+  // Same model as the v0.1.0 offline demonstration. SI units.
+  const width = .30, height = .20, fieldWidth = .70, field = .50;
+  const speed = .20, start = -.40, duration = 6;
+  const edges = [-width, 0, fieldWidth - width, fieldWidth]
+    .map(edge => Math.round((edge - start) / speed * 100) / 100);
+
+  function stateAt(t, factor = 1) {
+    const baseTime = t * factor;
+    const left = start + speed * baseTime;
+    const overlap = Math.max(0, Math.min(left + width, fieldWidth) - Math.max(left, 0));
+    const stage = edges.filter(edge => baseTime >= edge).length;
+    const sign = stage === 1 ? -1 : stage === 3 ? 1 : 0;
+    const area = height * overlap;
+    return { t, left, overlap, stage, sign, area, flux: area * field, emf: sign * field * height * speed * factor };
+  }
+const $ = s => document.querySelector(s);
+const slider = $('#time'), play = $('#play'), toggle = $('#toggle'), compare = $('#compare');
+const set = (s,v) => {if($(s).textContent!==String(v)) $(s).textContent=v};
+let en = false, time = 3, comparing = false, hidden = false, current = false;
+let frame = null, previous = null, dragging = null;
+const tr = (cn,eng) => en ? eng : cn;
+const gridX = t => 36 + 60*t;
+const fluxText = s => (s.flux*1000).toFixed(1);
+const emfText = s => (s.sign<0?'−':s.sign>0?'+':'')+Math.abs(s.emf*1000).toFixed(0);
+const stages = [...document.querySelectorAll('[data-time]')];
+const labels = [...document.querySelectorAll('[data-en]')];
+labels.forEach(el => el.dataset.cn = el.textContent);
+function chart(kind) {
+  const svg = $('#'+kind+'Plot'), flux = kind==='flux', limit = comparing?40:20;
+  const y = v => flux ? 106-v*3 : 61-v*45/limit;
+  const parts = [];
+  for(const v of flux?[0,10,20,30]:[-limit,0,limit]){
+    const row=y(v);
+    parts.push('<line class="'+(v?'grid':'axis')+'" x1="36" x2="396" y1="'+row+'" y2="'+row+'"/>',
+      '<text x="28" y="'+(row+4)+'" text-anchor="end">'+String(v).replace('-','−')+'</text>');
+  }
+  for(let i=0;i<=6;i++) {
+    const x=gridX(i);
+    parts.push('<path d="M'+x+' 16V106" class="'+(i?'grid':'axis')+'"/>',
+      '<text x="'+x+'" y="126" text-anchor="middle">'+i+'</text>');
+  }
+  parts.push('<text x="430" y="126" text-anchor="end">t / s</text>');
+  for(const k of comparing?[1,2]:[1]){
+    const [a,b,c,d]=edges.map(t=>t/k), peak=field*speed*height*k*1000;
+    const points=flux?[0,a,b,c,d,duration].map(t=>[t,stateAt(t,k).flux*1000]):
+      [[0,0],[a,0],[a,-peak],[b,-peak],[b,0],[c,0],[c,peak],[d,peak],[d,0],[duration,0]];
+    const trace=points.map(([t,v])=>gridX(t)+','+y(v)).join(' ');
+    if(k===1) parts.push('<polygon fill="var(--curve)" opacity=".085" points="'+trace+'"/>');
+    parts.push('<polyline class="curve" '+(k===2?'stroke-dasharray="6 5" ':'')+'points="'+trace+'"/>');
+  }
+  svg.innerHTML=parts.join('')+[1,2].slice(0,comparing?2:1).map(k=>
+    '<g data-marker="'+k+'"><path class="cursor" d="M0 8V108"/><circle class="pin" r="5.8" '+(k===2?'style="fill:white;stroke:var(--curve)"':'')+'/></g>').join('');
+  const pins=svg.querySelectorAll('g');
+  return states=>pins.forEach((pin,i)=>{
+    pin.setAttribute('transform','translate('+gridX(states[i].t)+' 0)');
+    pin.lastChild.setAttribute('cy',y(states[i][kind]*1000));
+  });
+}
+let draw = [];
+function graphs(){
+  draw=[chart('flux'),chart('emf')];
+  $('#graphs').style.visibility=hidden?'hidden':'visible';
+  $('#graphs').setAttribute('aria-hidden',hidden);
+  $('#predict').hidden=!hidden;
+  $('#mobileValues').style.visibility=hidden?'hidden':'visible';
+  $('#compareBox').hidden=!comparing;
+  compare.style.visibility=hidden?'hidden':'visible';
+  $('.lab').classList.toggle('dual',comparing);
+  toggle.setAttribute('aria-expanded',!hidden);
+  compare.setAttribute('aria-pressed',comparing);
+  set('#toggle span',hidden?tr('显示图像','Show graphs'):tr('隐藏图像','Hide graphs'));
+  set('#compare span',comparing?tr('返回单一速度','Back to one speed'):tr('比较两种速度','Compare speeds'));
+}
+function controls(){
+  const playing=frame!==null;
+  set('#play span',playing?tr('暂停','Pause'):time>=duration?tr('重播','Replay'):tr('播放','Play'));
+  $('#play use').setAttribute('href',playing?'#i-pause':'#i-play');
+  set('#focus span',document.body.classList.contains('focus')?tr('退出投屏','Exit'):tr('课堂投屏','Present'));
+}
+function render(){
+  const shown=Math.round(time*100)/100;
+  const s=stateAt(shown), pair=[s,stateAt(shown/2,2)], x=206+430*s.left;
+  $('#moving').setAttribute('transform','translate('+x+' 0)');
+  $('#areaFill').setAttribute('x',Math.max(206,x));
+  $('#areaFill').setAttribute('width',430*s.overlap);
+  $('#arrows').style.display=current&&s.sign?'':'none';
+  $('#arrows').setAttribute('transform',s.sign<0?'translate(129 0) scale(-1 1)':'translate(0 0)');
+  $('#current').setAttribute('aria-pressed',current);
+  set('#area',Math.round(s.area*10000));
+  set('#sense',current?[tr('逆时针','Anticlockwise'),tr('无电流','No current'),tr('顺时针','Clockwise')][s.sign+1]:'');
+  stages.forEach((b,i)=>b.setAttribute('aria-pressed',s.stage===i+1));
+  slider.value=shown.toFixed(2);
+  slider.style.setProperty('--t',(100*time/duration)+'%');
+  set('#now',shown.toFixed(2));
+  controls();
+  if(hidden)return;
+  set('#mobileFlux',fluxText(s));set('#mobileEmf',emfText(s));
+  set('#flux',fluxText(s));set('#emf',emfText(s));
+  if(comparing)pair.forEach((p,i)=>{
+    set('#t'+(i+1),p.t.toFixed(3));set('#f'+(i+1),fluxText(p));set('#e'+(i+1),emfText(p));
+  });
+  draw.forEach(f=>f(pair));
+}
+function pause(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=previous=null;controls();
+}
+function seek(t){
+  pause();time=Math.max(0,Math.min(duration,Math.round(t*100)/100));render();
+}
+function tick(stamp){
+  if(previous!==null)time=Math.min(duration,time+(stamp-previous)*Number($('#rate').value)/1000);
+  previous=stamp;render();
+  if(time>=duration)pause();else frame=requestAnimationFrame(tick);
+}
+play.onclick=()=>{
+  if(frame!==null){pause();return}
+  if(time>=duration)time=0;
+  frame=requestAnimationFrame(tick);controls();
+};
+slider.oninput=()=>seek(slider.valueAsNumber);
+stages.forEach(b=>b.onclick=()=>seek(Number(b.dataset.time)));
+$('#reset').onclick=()=>{
+  current=comparing=false;$('#rate').value='.5';graphs();seek(0);
+};
+$('#step').onclick=()=>seek((Math.floor(time*4+1e-7)+1)/4);
+$('#current').onclick=()=>{current=!current;render()};
+compare.onclick=()=>{
+  comparing=!comparing;graphs();seek(comparing?4.5:time);
+  const target=window.innerWidth>880?$('.lab'):$('.right');
+  if(target.getBoundingClientRect().bottom>innerHeight)target.scrollIntoView({block:'nearest'});
+};
+toggle.onclick=()=>{
+  pause();hidden=!hidden;
+  if(hidden){comparing=false;current=false;document.querySelectorAll('#questions details').forEach(el=>el.open=false)}
+  graphs();render();
+};
+$('#reveal').onclick=()=>{toggle.click();toggle.focus()};
+const scene=$('.scene');
+function pointer(e){
+  const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse());
+  return (pos.x-34-64.5)/86;
+}
+scene.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  pause();scene.setPointerCapture(e.pointerId);
+  const t=pointer(e);
+  dragging=Math.abs(t-time)<=.75?t-time:0;
+  seek(t-dragging);
+};
+scene.onpointermove=e=>{
+  if(dragging!==null&&scene.hasPointerCapture(e.pointerId))seek(pointer(e)-dragging);
+};
+scene.onlostpointercapture=()=>dragging=null;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('#lang').onclick=()=>{
+  en=!en;document.documentElement.lang=en?'en':'zh-CN';
+  labels.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.cn);
+  document.title=$('h1').textContent+' · Physics Visual Models';
+  graphs();render();
+};
+function focusMode(active){
+  document.body.classList.toggle('focus',active);
+  controls();window.scrollTo(0,0);$('#focus').focus({preventScroll:true});
+}
+$('#focus').onclick=async()=>{
+  if(document.body.classList.contains('focus')){
+    if(document.fullscreenElement)await document.exitFullscreen();
+    focusMode(false);
+  }else{
+    focusMode(true);
+    if(document.fullscreenEnabled)try{await document.documentElement.requestFullscreen()}catch{}
+  }
+};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)focusMode(false)};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('focus'))focusMode(false);
+});
+$('#download').href=location.href.split('#')[0].split('?')[0].replace(/\/$/,'/index.html');
+graphs();render();
+</script>
+</body>
+<!--
+MIT License
+
+Copyright (c) 2026 Zoey Zhu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</html>
