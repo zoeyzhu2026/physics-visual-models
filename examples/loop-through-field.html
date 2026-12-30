@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entering, fully inside, leaving</title>
+  <style>
+    :root { color-scheme: light; font: 18px/1.32 Arial, sans-serif; color: #142248; background: #fdfae9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1600px; margin: auto; padding: 10px clamp(12px, 1.4vw, 22px) 16px; }
+    h1 { margin: 0 0 clamp(14px, 1.7vw, 25px); font: 700 clamp(2rem, 4vw, 3.6rem)/1.12 "Trebuchet MS", Arial, sans-serif; }
+    p { margin: 0; }
+    .motion-lab { display: grid; grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr); gap: clamp(10px, 1.7vw, 26px); }
+    .motion-panel { min-width: 0; padding: 12px clamp(10px, 1.4vw, 22px); border: 1px solid #c8d0e9; border-radius: 13px; background: #fffefb; }
+    .scene { display: block; width: 100%; height: auto; }
+    .scene text { font: 19px Arial, sans-serif; fill: #253c65; }
+    .scene .field-symbols text { fill: #6c86bc; font-weight: 700; }
+    .scene .current-label { font-size: 17px; fill: #006855; }
+    .transport, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .transport { margin: clamp(10px, 2vw, 27px) 0 8px; }
+    button { font: inherit; padding: 7px 11px; min-height: 40px; border: 1px solid #a9b8e2; border-radius: 8px; color: #1d43c6; background: #edf0fc; cursor: pointer; }
+    button:hover { background: #e2e8fb; }
+    button[aria-pressed="true"] { color: white; border-color: #19379a; background: #234aca; }
+    :focus-visible { outline: 2px solid #234aca; outline-offset: 3px; }
+    .time-row { display: flex; align-items: center; gap: 12px; }
+    .time-row label { min-width: 7.5em; white-space: nowrap; }
+    #time-readout, .reading, table { font-variant-numeric: tabular-nums; }
+    input[type="range"] { flex: 1; width: 100%; min-width: 42px; min-height: 28px; margin: 0; accent-color: #234aca; }
+    .motion-copy { margin: 8px 0; color: #344c72; }
+    .reading, .question { padding: 8px 11px; border-radius: 9px; background: #edf0fc; }
+    .reading { margin: 6px 0 8px; font-size: clamp(1.02rem, 1.75vw, 1.35rem); }
+    .reading strong { font-weight: 750; }
+    .question { margin: 6px 0 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-size: .91rem; }
+    th, td { padding: 3px 4px; border-bottom: 1px solid #c8d0e9; white-space: nowrap; text-align: right; }
+    th:first-child { padding-left: 0; text-align: left; }
+    td { color: #2447b6; }
+    .chart h2 { margin: 0 0 0 11.4%; font-size: clamp(.96rem, 1.23vw, 1.15rem); line-height: 1.15; color: #253c65; }
+    .chart svg { display: block; width: 100%; height: auto; margin: 0 0 2px; }
+    .chart svg text { fill: #253c65; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .trace { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+    .fast-trace { stroke-dasharray: 5 4; }
+    .legend { font-size: .82rem; color: #344c72; }
+    .exit { color: #445675; margin: 5px 0 0; }
+    details { margin: 11px 0 0; color: #445675; font-size: .86rem; }
+    details p { max-width: 89ch; margin: 5px 0 0; }
+    summary { cursor: pointer; }
+    [hidden] { display: none !important; }
+    @media (max-width: 790px) {
+      :root { font-size: 16px; }
+      .motion-lab { grid-template-columns: 1fr; }
+      .motion-panel { padding: 10px; }
+      .transport { margin-top: 6px; }
+      .scene { max-height: 310px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Entering, fully inside, leaving</h1>
+  <div class="motion-lab">
+    <section class="motion-panel" aria-label="Loop and magnetic field">
+      <svg class="scene" viewBox="0 0 690 284" role="img" aria-label="A closed rectangular loop moves right through a uniform magnetic field into the page. Gold shows its overlap with the field.">
+        <defs>
+          <marker id="current-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="3" markerHeight="3" orient="auto">
+            <path d="M0 0 8 4 0 8Z" fill="#00846a"/>
+          </marker>
+        </defs>
+        <text x="206" y="32">Uniform B = 0.50 T into the page</text>
+        <rect x="206" y="47" width="301" height="185" fill="#e2edfc" stroke="#7990bd" stroke-width="2"/>
+        <g class="field-symbols" text-anchor="middle"></g>
+        <rect id="overlap" y="106" height="86" fill="#f0b45a" fill-opacity=".68"/>
+        <rect id="loop" y="106" width="129" height="86" rx="4" fill="none" stroke="#142248" stroke-width="6"/>
+        <path id="velocity" d="M0 0h61m-11-7 11 7-11 7" fill="none" stroke="#142248" stroke-width="3"/>
+        <g id="current" fill="none" stroke="#00846a" stroke-width="3.8" marker-end="url(#current-tip)">
+          <path id="top-current"/><path id="bottom-current"/>
+        </g>
+        <text x="34" y="259">Base run → 0.20 m/s</text>
+        <text class="current-label" id="sense" x="360" y="259"></text>
+      </svg>
+      <div class="transport">
+        <button id="play" type="button">Play</button>
+        <button id="step" type="button">Step</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="slow" type="button" aria-pressed="true">Slow playback</button>
+      </div>
+      <div class="time-row">
+        <label for="time">Time: <output id="time-readout" for="time">3.000</output> s</label>
+        <input id="time" type="range" min="0" max="6" step=".01" value="3" aria-label="Time">
+      </div>
+      <p class="motion-copy">Pause freezes the view. The loop's modelled velocity stays constant.</p>
+      <button id="show-current" type="button" aria-pressed="false">Conventional current</button>
+    </section>
+    <section class="motion-panel" aria-label="Flux and emf">
+      <div class="question" id="prompt" hidden>Sketch signed flux and emf against time. Take the positive normal into the page. What is the net emf when the loop is fully inside?</div>
+      <div id="graphs">
+        <div class="reading" id="summary">
+          <div><strong id="phase"></strong> · overlap <span id="area"></span> cm²</div>
+          <div>Φ <strong id="flux"></strong> · ε <strong id="emf"></strong></div>
+        </div>
+        <div id="comparison" hidden>
+          <table aria-label="Same position, different speeds">
+            <thead><tr><th scope="col">Same position</th><th scope="col">0.20 m/s</th><th scope="col">0.40 m/s</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Time / s</th><td data-run="1" data-q="time"></td><td data-run="2" data-q="time"></td></tr>
+              <tr><th scope="row">Overlap / cm²</th><td data-run="1" data-q="area"></td><td data-run="2" data-q="area"></td></tr>
+              <tr><th scope="row">Flux / mWb</th><td data-run="1" data-q="flux"></td><td data-run="2" data-q="flux"></td></tr>
+              <tr><th scope="row">Emf / mV</th><td data-run="1" data-q="emf"></td><td data-run="2" data-q="emf"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chart" data-chart="flux"><h2>Flux / mWb</h2><svg viewBox="0 0 418 120" role="img" aria-label="Magnetic flux against time"></svg></div>
+        <div class="chart" data-chart="emf"><h2>Emf / mV</h2><svg viewBox="0 0 418 120" role="img" aria-label="Net induced emf against time"></svg></div>
+        <p class="legend" id="legend" hidden>Solid line: 0.20 m/s. Dashed line: 0.40 m/s.</p>
+        <p class="motion-copy" id="graph-note">When both sides are inside, their contributions cancel. The sharp edges make ε step.</p>
+      </div>
+      <div class="actions">
+        <button id="compare" type="button" aria-pressed="false">Compare speeds</button>
+        <button id="toggle-graphs" type="button" aria-expanded="true" aria-controls="graphs">Hide graphs</button>
+      </div>
+    </section>
+  </div>
+  <p class="exit">Exit check: while the loop is entering, its speed halves. What happens to Φ at the same position, to |ε|, and to its sign?</p>
+  <details>
+    <summary>Model assumptions</summary>
+    <p>A single closed loop moves at constant speed. The uniform field has sharp edges. Self-inductance is ignored. Take the positive normal into the page and clockwise emf as positive. At each ideal boundary the display takes the value just after crossing. Real field edges smooth the ideal steps.</p>
+  </details>
+</main>
+<script>
+  const width = .30, height = .20, fieldWidth = .70, field = .50;
+  const speed = .20, start = -.40, duration = 6;
+  const edges = [-width, 0, fieldWidth - width, fieldWidth]
+    .map(edge => Math.round((edge - start) / speed * 100) / 100);
+  const phases = ['outside', 'entering', 'fully inside', 'leaving', 'outside'];
+  const directions = { '-1': 'anticlockwise', '0': 'zero', '1': 'clockwise' };
+  const $ = selector => document.querySelector(selector);
+  const slider = $('#time'), play = $('#play'), compare = $('#compare');
+  const slow = $('#slow'), showCurrent = $('#show-current'), toggleGraphs = $('#toggle-graphs');
+  const fieldX = 206, scale = 430;
+  const fieldSymbols = $('.field-symbols');
+  let time = 3, frame = null, previous = null, comparing = false, graphsVisible = true;
+
+  function stateAt(t, factor = 1) {
+    const baseTime = t * factor;
+    const left = start + speed * baseTime;
+    const overlap = Math.max(0, Math.min(left + width, fieldWidth) - Math.max(left, 0));
+    const stage = edges.filter(edge => baseTime >= edge).length;
+    const sign = stage === 1 ? -1 : stage === 3 ? 1 : 0;
+    const area = height * overlap;
+    return { t, left, overlap, stage, sign, area, flux: area * field, emf: sign * field * height * speed * factor };
+  }
+
+  function setAttributes(element, attributes) {
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  }
+
+  function svgElement(parent, tag, attributes, label) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    setAttributes(element, attributes);
+    if (label !== undefined) element.textContent = label;
+    parent.append(element);
+    return element;
+  }
+
+  for (let column = 0; column < 8; column++) {
+    for (let row = 0; row < 4; row++) {
+      svgElement(fieldSymbols, 'text', { x: 235 + 35 * column, y: 84 + 39 * row }, '×');
+    }
+  }
+
+  function makeChart(kind, range, ticks, color) {
+    const svg = $('[data-chart="' + kind + '"] svg');
+    svg.replaceChildren();
+    const x = t => 48 + t / duration * 356;
+    const y = value => 12 + (range[1] - value) / (range[1] - range[0]) * 80;
+    for (const value of ticks) {
+      svgElement(svg, 'line', { x1: 48, x2: 404, y1: y(value), y2: y(value), stroke: value === 0 ? '#8392b3' : '#c8d0e9' });
+      svgElement(svg, 'text', { x: 42, y: y(value) + 5, 'text-anchor': 'end' }, value < 0 ? '−' + Math.abs(value) : value);
+    }
+    for (const tick of [0, 1.5, 3, 4.5, 6]) {
+      svgElement(svg, 'line', { x1: x(tick), x2: x(tick), y1: 12, y2: 92, stroke: '#c8d0e9' });
+    }
+    for (const tick of [0, 3, 6]) {
+      svgElement(svg, 'text', { x: x(tick), y: 112, 'text-anchor': tick === 6 ? 'end' : 'middle' }, tick === 6 ? '6 s' : tick);
+    }
+
+    const toPoints = values => values.map(([t, value]) => x(t) + ',' + y(value)).join(' ');
+    const millivolts = field * height * speed * 1000;
+    const factors = comparing ? [1, 2] : [1];
+    for (const factor of factors) {
+      const [a, b, c, d] = edges.map(edge => edge / factor);
+      const magnitude = millivolts * factor;
+      const values = kind === 'flux'
+        ? [0, a, b, c, d, duration].map(t => [t, stateAt(t, factor).flux * 1000])
+        : [[0, 0], [a, 0], [a, -magnitude], [b, -magnitude], [b, 0], [c, 0], [c, magnitude], [d, magnitude], [d, 0], [duration, 0]];
+      svgElement(svg, 'polyline', {
+        points: toPoints(values), stroke: color,
+        class: factor === 2 ? 'trace fast-trace' : 'trace',
+      });
+    }
+    const markers = factors.map(factor => {
+      const group = svgElement(svg, 'g', { 'data-marker': factor });
+      svgElement(group, 'line', { y1: 12, y2: 92, stroke: '#142248', 'stroke-dasharray': factor === 2 ? '3 3' : 'none' });
+      svgElement(group, 'circle', { r: 4, fill: factor === 2 ? '#fffefb' : '#142248', stroke: factor === 2 ? '#142248' : '#fffefb' });
+      return group;
+    });
+    return states => markers.forEach((marker, index) => {
+      const state = states[index];
+      setAttributes(marker, { transform: 'translate(' + x(state.t) + ',0)' });
+      setAttributes(marker.querySelector('circle'), { cy: y(state[kind] * 1000) });
+    });
+  }
+
+  let drawCharts;
+  function rebuildCharts() {
+    const amplitude = comparing ? 40 : 20;
+    drawCharts = [makeChart('flux', [0, 30], [0, 30], '#234aca'),
+      makeChart('emf', [-amplitude, amplitude], [-amplitude, 0, amplitude], '#a64a22')];
+  }
+
+  const displayEmf = emf => (emf > 0 ? '+' : emf < 0 ? '−' : '') + (Math.abs(emf) * 1000).toFixed(0);
+  const area = point => (point.area * 10000).toFixed(0);
+  const flux = point => (point.flux * 1000).toFixed(1);
+
+  function render() {
+    const state = stateAt(time);
+    const states = [state, stateAt(time / 2, 2)];
+    const left = fieldX + state.left * scale;
+    const centre = left + width * scale / 2;
+    setAttributes($('#loop'), { x: left });
+    setAttributes($('#overlap'), { x: Math.max(fieldX, left), width: state.overlap * scale });
+    setAttributes($('#velocity'), { transform: 'translate(' + (centre - 30) + ' 88)' });
+    const currentVisible = showCurrent.getAttribute('aria-pressed') === 'true';
+    $('#current').style.display = currentVisible && state.sign ? '' : 'none';
+    $('#sense').textContent = currentVisible ? 'Current: ' + directions[state.sign] : '';
+    const from = centre - 16 * state.sign, to = centre + 16 * state.sign;
+    setAttributes($('#top-current'), { d: 'M' + from + ' 121H' + to });
+    setAttributes($('#bottom-current'), { d: 'M' + to + ' 177H' + from });
+    $('#phase').textContent = phases[state.stage];
+    $('#area').textContent = area(state);
+    $('#flux').textContent = flux(state) + ' mWb';
+    $('#emf').textContent = displayEmf(state.emf) + ' mV';
+    slider.value = time.toFixed(2);
+    slider.setAttribute('aria-valuetext', time.toFixed(3) + ' seconds');
+    $('#time-readout').textContent = time.toFixed(3);
+    if (!graphsVisible) return;
+    if (comparing) {
+      states.forEach((point, index) => {
+        const values = { time: point.t.toFixed(2), area: area(point), flux: flux(point), emf: displayEmf(point.emf) };
+        for (const [quantity, value] of Object.entries(values)) {
+          $('[data-run="' + (index + 1) + '"][data-q="' + quantity + '"]').textContent = value;
+        }
+      });
+    }
+    drawCharts.forEach(draw => draw(states));
+  }
+
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = previous = null;
+    play.textContent = 'Play';
+  }
+  function seek(value) {
+    pause();
+    time = Math.max(0, Math.min(duration, value));
+    render();
+  }
+  function tick(timestamp) {
+    const rate = slow.getAttribute('aria-pressed') === 'true' ? .25 : 1;
+    if (previous !== null) time = Math.min(duration, time + Math.min(timestamp - previous, 80) * rate / 1000);
+    previous = timestamp;
+    render();
+    if (time >= duration) pause();
+    else frame = requestAnimationFrame(tick);
+  }
+  function togglePressed(button) {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+  }
+  function setComparison(value) {
+    comparing = value;
+    compare.setAttribute('aria-pressed', String(value));
+    compare.textContent = value ? 'Back to base run' : 'Compare speeds';
+    $('#summary').hidden = value;
+    $('#comparison').hidden = !value;
+    $('#legend').hidden = !value;
+    $('#graph-note').textContent = value
+      ? 'Same overlap gives the same Φ. Where Φ changes, twice the speed doubles |ε|.'
+      : 'When both sides are inside, their contributions cancel. The sharp edges make ε step.';
+    rebuildCharts();
+  }
+
+  play.addEventListener('click', () => {
+    if (frame !== null) { pause(); return; }
+    if (time >= duration) time = 0;
+    play.textContent = 'Pause';
+    frame = requestAnimationFrame(tick);
+  });
+  $('#step').addEventListener('click', () => seek((Math.floor((time + 1e-8) / .25) + 1) * .25));
+  $('#reset').addEventListener('click', () => {
+    slow.setAttribute('aria-pressed', 'true');
+    seek(0);
+  });
+  slow.addEventListener('click', () => togglePressed(slow));
+  slider.addEventListener('input', () => seek(slider.valueAsNumber));
+  showCurrent.addEventListener('click', () => { togglePressed(showCurrent); render(); });
+  compare.addEventListener('click', () => {
+    setComparison(!comparing);
+    if (comparing) seek(4.5);
+    else render();
+  });
+  toggleGraphs.addEventListener('click', () => {
+    graphsVisible = !graphsVisible;
+    if (!graphsVisible) {
+      setComparison(false);
+      showCurrent.setAttribute('aria-pressed', 'false');
+    }
+    $('#graphs').hidden = compare.hidden = showCurrent.hidden = !graphsVisible;
+    $('#prompt').hidden = graphsVisible;
+    toggleGraphs.setAttribute('aria-expanded', String(graphsVisible));
+    toggleGraphs.textContent = graphsVisible ? 'Hide graphs' : 'Reveal graphs';
+    render();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  rebuildCharts();
+  render();
+</script>
+</body>
+</html>

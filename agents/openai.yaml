@@ -1,0 +1,4 @@
+interface:
+  display_name: "物理教学图示与互动演示"
+  short_description: "制作可辨认、重点清楚的物理装置图与互动演示，支持无参考图起步"
+  default_prompt: "请用 $physics-visual-models 制作所需物理图示或互动演示，保留关键结构，围绕教学目标简化，并检查模型与呈现的一致性。"
